@@ -158,3 +158,10 @@ Package.swift
     ├── generate_icon.swift                # CoreGraphics 1024x1024 squircle icon generator
     └── build_app.sh                       # Release build, .icns packager, strip -x, codesign
 ```
+
+---
+
+## Design & Verification Docs
+
+- [Implementation Plan](docs/implementation_plan.md)
+- [Implementation Walkthrough & Test Results](docs/walkthrough.md)
