@@ -82,7 +82,7 @@ flowchart LR
   - `CleanThyMacTests` (testTarget): Unit and integration tests using Swift Testing.
 
 #### [Resources/Info.plist](../Resources/Info.plist)
-- Bundle metadata (`CFBundleIdentifier`: `com.cleanthymac.app`, `LSMinimumSystemVersion`: `15.0`, `NSHighResolutionCapable`: `true`, `LSApplicationCategoryType`: `public.app-category.utilities`).
+- Bundle metadata (`CFBundleIdentifier`: `com.cleanthymac.app`, `LSMinimumSystemVersion`: `14.0`, `NSHighResolutionCapable`: `true`, `LSApplicationCategoryType`: `public.app-category.utilities`).
 
 #### [scripts/generate_icon.swift](../scripts/generate_icon.swift) & [scripts/build_app.sh](../scripts/build_app.sh)
 - Generates a 1024×1024 CoreGraphics macOS squircle icon, builds `swift build -c release -Xlinker -dead_strip`, strips local/debug symbols (`strip -x`), assembles `dist/CleanThyMac.app/Contents/{MacOS,Resources,Info.plist}`, and applies `codesign --force --deep --sign -`.

@@ -38,11 +38,15 @@
 - **Automated Tests** ([CleanThyMacTests.swift](../Sources/CleanThyMacTests/CleanThyMacTests.swift) — 11 tests across 4 suites):
   - All **11/11 tests passed** in `0.011s`, covering `SafetyPolicy` protected paths & symlink escapes, `APFSSizer`, `TimeMachineSnapshotParser`, `DeveloperToolchainScanner` running-Xcode flagging, `HiddenSystemHogsScanner` orphan filtering, `BrowserAndAppCachesScanner` cookie/login exclusion, `StaleInstallersScanner` review gating, `CleanupApplier` dry-run/permanent-delete/TOCTOU behavior, and `LifetimeImpactStats` dry-run exclusion & log-clear preservation.
 - **Release Optimization & Bundle Verification**:
-  - Release executable shrunk from `2.1 MB` → **`958 KB`** (`dist/CleanThyMac.app` total: **`2.0 MB`**).
+  - Release executable shrunk to **`976 KB`** (`dist/CleanThyMac.app` total: **`2.1 MB`**).
   - `file dist/CleanThyMac.app/Contents/MacOS/CleanThyMac` confirmed `Mach-O 64-bit executable arm64`.
   - `otool -L` confirmed pure native Apple frameworks (`AppKit`, `Charts`, `CoreFoundation`, `Foundation`, `SwiftUI`).
   - `sips` confirmed `AppIcon.icns` (`1024×1024`, `icns`).
   - `codesign --verify --deep --strict --verbose=2 /Applications/CleanThyMac.app` passed (`valid on disk`, `satisfies its Designated Requirement`).
   - Live process check (`PID 6959` / `PID 7456`): **`0.0%` CPU** at rest, **`~83.7 MB` RSS** (`0.3%` RAM).
+- **Documentation & Automation**:
+  - README screenshots are rendered from the real SwiftUI views via the hidden `--render-screenshots` flag, using deterministic sample data (`ScreenshotRenderer.swift`).
+  - GitHub Actions (`.github/workflows/ci.yml`) builds, tests, packages, and verifies the app on macOS on every push.
+  - `scripts/test.sh` runs the same 11-test suite on machines that only have Apple Command Line Tools.
 - **Distribution**:
-  - Published to `https://github.com/codesss009/clean-thy-mac` with Release **`v1.0.0`** (`CleanThyMac-macOS-arm64.zip`).
+  - Published to `https://github.com/codesss009/clean-thy-mac` with Releases **`v1.0.0`** and **`v1.1.0`** (`CleanThyMac-macOS-arm64.zip`).
