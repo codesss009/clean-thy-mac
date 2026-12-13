@@ -14,10 +14,13 @@ BASE_PNG="${DIST_DIR}/AppIcon-1024.png"
 SWIFT_BUILD_ARGS=(-c release -Xlinker -dead_strip)
 SWIFT_SCRIPT_ARGS=()
 
-# Work around Apple CommandLineTools leftover duplicate modulemap / stale private.swiftinterface if present
+# Work around Apple CommandLineTools leftover duplicate modulemap / stale private.swiftinterface if present.
+# Only applies when the active toolchain is actually Command Line Tools; full Xcode toolchains are left untouched.
 CLT_SWIFT_INC="/Library/Developer/CommandLineTools/usr/include/swift"
 CLT_SWIFT_LIB="/Library/Developer/CommandLineTools/usr/lib/swift"
-if [[ -f "${CLT_SWIFT_INC}/module.modulemap" && -f "${CLT_SWIFT_INC}/bridging.modulemap" ]]; then
+if [[ "$(xcode-select -p 2>/dev/null)" == "/Library/Developer/CommandLineTools" \
+    && -f "${CLT_SWIFT_INC}/module.modulemap" \
+    && -f "${CLT_SWIFT_INC}/bridging.modulemap" ]]; then
     SHIM_DIR="/tmp/cleanthymac-clt-shim"
     rm -rf "${SHIM_DIR}"
     mkdir -p "${SHIM_DIR}/toolchain/usr/lib" "${SHIM_DIR}/toolchain/usr/include/swift"
