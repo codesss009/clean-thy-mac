@@ -63,7 +63,7 @@ chmod +x "${MACOS_DIR}/${APP_NAME}"
 cp "${ROOT_DIR}/Resources/Info.plist" "${CONTENTS_DIR}/Info.plist"
 
 echo "Generating app icon..."
-swift "${SWIFT_SCRIPT_ARGS[@]}" "${ROOT_DIR}/scripts/generate_icon.swift" "${BASE_PNG}"
+swift ${SWIFT_SCRIPT_ARGS[@]+"${SWIFT_SCRIPT_ARGS[@]}"} "${ROOT_DIR}/scripts/generate_icon.swift" "${BASE_PNG}"
 
 sips -z 16 16     "${BASE_PNG}" --out "${ICONSET_DIR}/icon_16x16.png" >/dev/null
 sips -z 32 32     "${BASE_PNG}" --out "${ICONSET_DIR}/icon_16x16@2x.png" >/dev/null
